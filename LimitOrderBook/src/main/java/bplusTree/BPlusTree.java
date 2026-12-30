@@ -61,7 +61,7 @@ public class BPlusTree<K, V> implements Iterable<Map.Entry<K, V>> {
     }
 
     public K getFirstKey() {
-        return (K)root.firstKey();
+        return (K) firstNode.firstKey();
     }
 
     @SuppressWarnings("unchecked")

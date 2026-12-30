@@ -72,4 +72,21 @@ public class BPlusTreeTest {
         }
     }
 
+    @Test
+    public void testFirstKeyWithMoreLevelsThanOneNodeHolds() {
+        BPlusTree<Long, String> tree = new BPlusTree(100);
+
+        // 6000 is past the point where the root node itself fills up
+        for (long key = 6000; key >= 1; key--) {
+            tree.put(key, "level");
+            assertEquals(Long.valueOf(key), tree.getFirstKey());
+        }
+
+        for (long key = 1; key <= 6000; key++) {
+            assertEquals(Long.valueOf(key), tree.getFirstKey());
+            assertEquals("level", tree.remove(key));
+        }
+        assertEquals(null, tree.getFirstKey());
+    }
+
 }
