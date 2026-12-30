@@ -43,6 +43,8 @@ allprojects {
         testCompile group: 'junit', name: 'junit', version: '4.11'
         testCompile group: 'org.mockito', name: 'mockito-core', version: '1.+'
     }
+    // mapdb accepts any guava from 15.0 up, and Gradle 6.7.1 can't resolve the newest ones
+    configurations.all { resolutionStrategy.force 'com.google.guava:guava:28.2-jre' }
 }
 
 task cleanDeploy() {
