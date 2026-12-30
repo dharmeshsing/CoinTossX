@@ -31,7 +31,7 @@ public class AddOrderPreProcessor implements MatchingPreProcessor  {
                 return MATCHING_ACTION.ADD_ORDER;
             }
 
-            if(price == bestVisibleBid){
+            if(price == bestVisibleBid && (bestOffer == 0 || price < bestOffer)){
                 return  MATCHING_ACTION.ADD_AND_AGGRESS;
             }
 
@@ -44,7 +44,7 @@ public class AddOrderPreProcessor implements MatchingPreProcessor  {
                 return MATCHING_ACTION.ADD_ORDER;
             }
 
-            if(price == bestVisibleOffer){
+            if(price == bestVisibleOffer && (bestBid == 0 || price > bestBid)){
                 return  MATCHING_ACTION.ADD_AND_AGGRESS;
             }
         }

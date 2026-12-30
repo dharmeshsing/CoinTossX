@@ -50,5 +50,17 @@ public class AddOrderPreProcessorTest {
         assertEquals(MATCHING_ACTION.ADD_ORDER, result);
     }
 
+    // The best visible price is never lowered, so it can be better than any order still in the book
+    @Test
+    public void testBidAtOldBestVisiblePriceTradesWithOffer() throws Exception {
+        MATCHING_ACTION result = addOrderPreProcessor.preProcess(OrderType.LIMIT, OrderBook.SIDE.BID, 10L, 10L, 90L, 95L, 100L, 95L, 100L);
+        assertEquals(MATCHING_ACTION.AGGRESS_ORDER, result);
+    }
+
+    @Test
+    public void testOfferAtOldBestVisiblePriceTradesWithBid() throws Exception {
+        MATCHING_ACTION result = addOrderPreProcessor.preProcess(OrderType.LIMIT, OrderBook.SIDE.OFFER, 10L, 10L, 95L, 110L, 95L, 90L, 90L);
+        assertEquals(MATCHING_ACTION.AGGRESS_ORDER, result);
+    }
 
 }
